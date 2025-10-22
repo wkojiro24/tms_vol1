@@ -1,0 +1,4 @@
+/* app/assets/stylesheets/app.scss */
+@use "bootstrap/scss/bootstrap";
+@use "nav";     /* ← 直下の _nav.scss */
+@use "cards";   /* ← 直下の _cards.scss（無ければこの行は消してOK）*/

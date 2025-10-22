@@ -1,0 +1,25 @@
+<div class="container py-4">
+  <h1 class="mb-3">社員一覧</h1>
+  <table class="table table-sm table-striped align-middle">
+    <thead>
+      <tr>
+        <th>社員番号</th>
+        <th>氏名</th>
+        <th>所属</th>
+        <th>入社日</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @employees.each do |e| %>
+        <tr>
+          <td><%= e.code %></td>
+          <td><%= e.name %></td>
+          <td><%= e.department %></td>
+          <td><%= e.hired_on&.strftime("%Y-%m-%d") %></td>
+          <td><%= link_to "推移を見る", employee_path(e), class: "btn btn-sm btn-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

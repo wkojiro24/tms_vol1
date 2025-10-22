@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  payroll: one
+  pay_item_type: one
+  amount: 1
+
+two:
+  payroll: two
+  pay_item_type: two
+  amount: 1

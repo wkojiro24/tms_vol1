@@ -1,0 +1,39 @@
+<%= form_with(model: daily_report, data: { turbo: false }, data: { turbo: false }, class: "vstack gap-3") do |f| %>
+  <% if daily_report.errors.any? %>
+    <div class="alert alert-danger">
+      <h4 class="alert-heading"><%= pluralize(daily_report.errors.count, "error") %> prohibited this record from being saved:</h4>
+      <ul class="mb-0">
+        <% daily_report.errors.each do |e| %><li><%= e.full_message %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <%= f.label :date, class: "form-label" %>
+      <%= f.date_field :date, class: "form-control" %>
+    </div>
+    <div class="col-md-4">
+      <%= f.label :driver_name, class: "form-label" %>
+      <%= f.text_field :driver_name, class: "form-control" %>
+    </div>
+    <div class="col-md-2">
+      <%= f.label :km, class: "form-label" %>
+      <%= f.number_field :km, class: "form-control", step: 1 %>
+    </div>
+    <div class="col-md-2">
+      <%= f.label :cargo, class: "form-label" %>
+      <%= f.number_field :cargo, class: "form-control", step: 1 %>
+    </div>
+  </div>
+
+  <div class="form-check">
+    <%= f.check_box :night, class: "form-check-input", id: "daily_report_night" %>
+    <%= f.label :night, class: "form-check-label", for: "daily_report_night" %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Back", daily_reports_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

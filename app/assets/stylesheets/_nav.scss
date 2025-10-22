@@ -1,0 +1,9 @@
+.app-nav {
+  display:flex; align-items:center; gap:1rem;
+  padding:.5rem 1rem; border-bottom:1px solid #e5e7eb;
+  background:#fff; position:sticky; top:0; z-index:10;
+}
+.app-nav .brand a { font-weight:700; text-decoration:none; }
+.app-nav ul { list-style:none; display:flex; gap:.75rem; margin:0; padding:0; }
+.app-nav li a { display:block; padding:.25rem .5rem; text-decoration:none; border-radius:.375rem; }
+.app-nav li.active a, .app-nav li a:hover { background:#f3f4f6; }

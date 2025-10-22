@@ -1,0 +1,14 @@
+<turbo-stream action="prepend" target="daily_reports">
+  <template>
+    <%= render @daily_report %>
+  </template>
+</turbo-stream>
+
+<turbo-stream action="replace" target="new_daily_report">
+  <template>
+    <turbo-frame id="new_daily_report" class="d-block mb-3">
+      <%= link_to "New daily report", new_daily_report_path,
+            class: "btn btn-primary", data: { turbo_frame: "new_daily_report" } %>
+    </turbo-frame>
+  </template>
+</turbo-stream>

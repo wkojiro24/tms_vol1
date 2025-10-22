@@ -1,0 +1,30 @@
+<div class="container py-4">
+  <h1 class="h5 mb-3">取り込み結果</h1>
+
+  <% @results.each do |r| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6 card-title"><code><%= r[:file] %></code></h2>
+
+        <% if r[:ok] %>
+          <p class="mb-1 text-success">OK: 社員 <%= r[:summary][:employees] %> 名 / 項目 <%= r[:summary][:items] %> 種</p>
+          <details class="mt-2">
+            <summary>内訳を見る</summary>
+            <ul class="mt-2 mb-0">
+              <% r[:summary][:details].each do |name, code, cnt| %>
+                <li><%= [name, code].compact.join(" ") %> … <%= cnt %> 件</li>
+              <% end %>
+            </ul>
+          </details>
+        <% else %>
+          <p class="mb-0 text-danger">エラー: <%= r[:error] %></p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="mt-3">
+    <%= link_to "さらに取り込む", new_import_path, class: "btn btn-primary" %>
+    <%= link_to "社員一覧へ", employees_path, class: "btn btn-outline-secondary ms-2" %>
+  </div>
+</div>

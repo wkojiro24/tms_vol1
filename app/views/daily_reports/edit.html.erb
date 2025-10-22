@@ -1,0 +1,12 @@
+<% content_for :title, "Editing daily report" %>
+
+<h1>Editing daily report</h1>
+
+<%= render "form", daily_report: @daily_report %>
+
+<br>
+
+<div>
+  <%= link_to "Show this daily report", @daily_report %> |
+  <%= link_to "Back to daily reports", daily_reports_path %>
+</div>

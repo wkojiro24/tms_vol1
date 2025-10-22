@@ -1,0 +1,15 @@
+.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1rem; }
+.card { border:1px solid #e5e7eb; border-radius:.5rem; padding:1rem; background:#fff; }
+.btn { display:inline-block; padding:.5rem .75rem; border:1px solid #e5e7eb; border-radius:.375rem; text-decoration:none; }
+.btn-primary { border-color:#2563eb; background:#2563eb; color:#fff; }
+.notice-area { background:#eff6ff; border:1px solid #dbeafe; padding:.75rem 1rem; border-radius:.5rem; }
+.mt-4 { margin-top:1rem; }
+.input { padding:.5rem .75rem; border:1px solid #e5e7eb; border-radius:.375rem; }
+.import-summary { display:flex; gap:1rem; margin:.5rem 0 1rem; }
+.import-summary .stat { background:#f3f4f6; border-radius:.5rem; padding:.5rem .75rem; }
+.import-summary .stat span { display:block; font-size:.8rem; color:#6b7280; }
+.import-summary .stat strong { font-size:1.25rem; }
+.msg-list { padding-left:1.2rem; }
+.msg-list.warn li { color:#92400e; }
+.msg-list.err li { color:#991b1b; font-weight:600; }
+

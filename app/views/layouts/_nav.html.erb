@@ -1,0 +1,14 @@
+<nav class="app-nav">
+  <div class="brand"><%= link_to '給与管理', root_path %></div>
+  <ul>
+    <li class="<%= 'active' if current_page?(new_import_path) %>">
+      <%= link_to '取込', new_import_path %>
+    </li>
+    <li class="<%= 'active' if current_page?(summary_imports_path) %>">
+      <%= link_to '取込サマリ', summary_imports_path %>
+    </li>
+    <li class="<%= 'active' if controller_name == 'employees' %>">
+      <%= link_to '社員一覧', employees_path %>
+    </li>
+  </ul>
+</nav>

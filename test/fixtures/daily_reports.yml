@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  date: 2025-10-19
+  driver_name: MyString
+  km: 1
+  cargo: MyString
+  night: false
+
+two:
+  date: 2025-10-19
+  driver_name: MyString
+  km: 1
+  cargo: MyString
+  night: false

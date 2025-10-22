@@ -1,0 +1,44 @@
+<h1>給与Excel 一括取り込み</h1>
+
+<div class="notice-area">
+  <ul>
+    <li>対象：各営業所ごとの「給与支給控除一覧表（.xlsx）」</li>
+    <li>ヘッダー行に <strong>項目名</strong>（または内訳）があるクロス表に対応</li>
+    <li>「○名」「合計」「小計」「計」などの集計列/行は自動で除外されます</li>
+  </ul>
+</div>
+
+<%= form_with url: imports_path, multipart: true, method: :post, authenticity_token: true, data: { turbo: false } do %>
+  <div class="field">
+    <label>対象月（YYYY-MM）</label>
+    <%= text_field_tag :target_month, (Date.today.beginning_of_month.strftime('%Y-%m')), class: 'input' %>
+  </div>
+
+  <fieldset class="mt-4">
+    <legend>取込月の検証</legend>
+    <label>
+      <input type="radio" name="period_mode" value="strict" checked>
+      厳密一致のみ（ファイルの月が不明/不一致なら中断）
+    </label><br>
+    <label>
+      <input type="radio" name="period_mode" value="warn">
+      警告して続行（不一致はサマリに表示）
+    </label><br>
+    <label>
+      <input type="radio" name="period_mode" value="ignore">
+      無視（検証しない）
+    </label>
+  </fieldset>
+
+  <div class="field mt-4">
+    <label>Excel/CSV ファイル（複数可）</label>
+    <%= file_field_tag "files[]", multiple: true, accept: ".xlsx,.xls,.csv" %>
+    <p class="hint">例）本社／東京／川崎／仙台／小名浜／九州 … など</p>
+  </div>
+
+  <div class="actions mt-4">
+    <%= submit_tag 'アップロードして取り込み', class: 'btn btn-primary' %>
+    <%= link_to '社員一覧へ', employees_path, class: 'btn', style: "margin-left: .5rem" %>
+  </div>
+<% end %>
+

@@ -1,0 +1,46 @@
+<h1>取込結果サマリ</h1>
+
+<% s = @summary.is_a?(Hash) ? @summary : {} %>
+<% files = Array(s[:files] || s['files']) %>
+
+<% if s.blank? || files.empty? %>
+  <p>表示できるサマリがありません。</p>
+  <%= link_to '取込画面へ', new_import_path, class: 'btn' %>
+<% else %>
+  <p>検証モード: <code><%= s[:period_mode] || s['period_mode'] %></code>
+     ／ UI指定月: <code><%= s[:target_month] || s['target_month'] || '-' %></code></p>
+
+  <% files.each do |f| %>
+    <% fh = f.is_a?(Hash) ? f : {} %>
+    <section class="mt-4">
+      <h2><%= fh[:filename] || fh['filename'] %></h2>
+      <p>ファイル内推定月: <code><%= fh[:period_from_file] || fh['period_from_file'] || '不明' %></code></p>
+
+      <div class="import-summary">
+        <div class="stat"><span>作成</span><strong><%= fh[:created] || fh['created'] %></strong></div>
+        <div class="stat"><span>更新</span><strong><%= fh[:updated] || fh['updated'] %></strong></div>
+        <div class="stat"><span>スキップ</span><strong><%= fh[:skipped] || fh['skipped'] %></strong></div>
+      </div>
+
+      <% if (fh[:warnings] || fh['warnings']).present? %>
+        <h3>警告</h3>
+        <ul class="msg-list warn">
+          <% (fh[:warnings] || fh['warnings']).each do |w| %>
+            <% wh = w.is_a?(Hash) ? w : {} %>
+            <li>行<%= wh[:row] || wh['row'] || '-' %>：<%= wh[:message] || wh['message'] %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <% if (fh[:errors] || fh['errors']).present? %>
+        <h3>エラー</h3>
+        <ul class="msg-list err">
+          <% (fh[:errors] || fh['errors']).each do |e| %>
+            <% eh = e.is_a?(Hash) ? e : {} %>
+            <li>行<%= eh[:row] || eh['row'] || '-' %>：<%= eh[:message] || eh['message'] %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>
